@@ -248,8 +248,21 @@ body.viewhome header,body.viewhome main,body.viewhome footer{display:none}
 .kb button.ok{border-color:var(--ok);color:var(--ok)}.kb button.bad{border-color:var(--bad);color:var(--bad)}.kb button:disabled{opacity:.6;cursor:default}
 @media (max-width:600px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mole .gc{font-size:2rem;min-height:5rem}
+
+.plbar{height:.6rem;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:.5rem 0}.plbar i{display:block;height:100%;background:var(--ok)}
+.esg{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:.8rem 0}.esg div{background:var(--bg);border:1px solid var(--line);border-radius:.8rem;padding:.6rem;font-size:.85rem;color:var(--muted)}.esg b{display:block;font-size:1.25rem;color:var(--ink)}
+#plOut li,#esIssues li{list-style:none;margin:.35rem 0}
+
+.wgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:.6rem}.ringw{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.ringw p{margin:.2rem 0}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem;margin-top:.6rem}.bdg div{text-align:center;font-size:.72rem;padding:.4rem;border:1px solid var(--line);border-radius:.7rem;background:var(--bg)}.bdg .off{opacity:.35;filter:grayscale(1)}.bdg i{display:block;font-style:normal;font-size:1.5rem}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin:.8rem 0}.calh{text-align:center;font-size:.8rem;color:var(--muted)}.cald{min-height:3.4rem;border:1px solid var(--line);background:var(--bg);border-radius:.6rem;padding:.3rem;text-align:left;cursor:pointer;font-weight:700;color:var(--ink)}.cald small{display:block;font-weight:400;font-size:.7rem;color:var(--muted);line-height:1.25}.cald.today{border-color:var(--brand)}.cald.sel{background:var(--brand);color:var(--brand-ink)}.cald.sel small{color:inherit}
+#printArea{display:none}
+@media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block;color:#000;background:#fff;padding:1rem;font:14px/1.5 system-ui,sans-serif}#printArea table{border-collapse:collapse;width:100%}#printArea td,#printArea th{border:1px solid #999;padding:.35rem .5rem;text-align:left}#printArea h2{margin-top:1.2rem}}
+
+.wbars{display:flex;align-items:flex-end;gap:.4rem;height:110px;margin-top:.8rem}.wbars div{flex:1;text-align:center;font-size:.7rem;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.wbars i{display:block;background:var(--brand);border-radius:.4rem .4rem 0 0;min-height:2px}
 </style>
 <script>window.addEventListener('error',function(e){var d=document.getElementById('errbar');if(!d){d=document.createElement('div');d.id='errbar';(document.body||document.documentElement).appendChild(d)}d.style.cssText='position:fixed;z-index:99999;left:0;right:0;bottom:0;padding:12px 16px;background:#fde8e6;color:#7a1d14;font:15px/1.4 system-ui,sans-serif;border-top:2px solid #c2362b';d.textContent='EduHub error: '+(e.message||'unknown')+' | '+navigator.userAgent.slice(0,90)});</script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2b50d8"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EduHub">
 </head>
 <body class="locked">
 <noscript><div style="padding:14px 18px;background:#fde8e6;color:#7a1d14;font:16px/1.4 system-ui,sans-serif;border-bottom:2px solid #c2362b">JavaScript is turned off or blocked here, so EduHub can’t run. Open this file directly in Chrome, Edge, Firefox or Safari (not in a preview window).</div></noscript>
@@ -297,7 +310,7 @@ body.viewhome header,body.viewhome main,body.viewhome footer{display:none}
 </div>
 <header><div class="bar">
   <a class="logo" href="#" data-go="home" aria-label="EduHub home">EduHub</a>
-  <nav aria-label="Sections"><a href="#top" id="goHome">Home</a><a href="#" data-go="home">Dashboard</a><a href="#" data-go="tasks">Tasks</a><a href="#" data-go="timetable">Timetable</a><a href="#" data-go="flashcards">Flashcards</a><a href="#" data-go="notes">Notes</a><a href="#" data-go="exams">Exams</a><a href="#" data-go="habits">Habits</a><a href="#" data-go="reading">Reading</a><a href="#" data-go="mood">Mood</a><a href="#" data-go="quiz">Quiz</a><a href="#" data-go="games">Games</a><a href="#" data-go="board">Board</a><a href="#" data-go="ai">AI</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="tools">Tools</a><a href="#top" id="goProfile">Profile</a></nav>
+  <nav aria-label="Sections"><a href="#top" id="goHome">Home</a><a href="#" data-go="home">Dashboard</a><a href="#" data-go="tasks">Tasks</a><a href="#" data-go="timetable">Timetable</a><a href="#" data-go="flashcards">Flashcards</a><a href="#" data-go="notes">Notes</a><a href="#" data-go="exams">Exams</a><a href="#" data-go="planner">Planner</a><a href="#" data-go="essay">Essay</a><a href="#" data-go="calendar">Calendar</a><a href="#" data-go="search">Search</a><a href="#" data-go="share">Share</a><a href="#" data-go="habits">Habits</a><a href="#" data-go="reading">Reading</a><a href="#" data-go="mood">Mood</a><a href="#" data-go="wellness">Wellness</a><a href="#" data-go="quiz">Quiz</a><a href="#" data-go="games">Games</a><a href="#" data-go="board">Board</a><a href="#" data-go="ai">AI</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="tools">Tools</a><a href="#top" id="goProfile">Profile</a></nav>
   <button class="av" id="avSmall" aria-label="Open your profile"></button><span class="who" id="who"></span><button class="btn alt" id="logout">Log out</button>
   <button class="icon-btn a11y-open" type="button" aria-label="Language and reading options" title="Language and reading options" aria-expanded="false">Aa</button>
   <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">◐</button>
@@ -327,10 +340,17 @@ body.viewhome header,body.viewhome main,body.viewhome footer{display:none}
   </div>
 </div>
 
+<section class="tool" id="widgets"><h2 style="font-size:1.6rem;margin:.5rem 0 0">Your day</h2><div id="wgBox"></div></section>
 <div id="launch"><h2 style="font-size:1.6rem;margin:.5rem 0 1rem">Your tools</h2><div class="launch">
  <button class="card" data-go="tasks"><b>Tasks</b><span>Add, prioritise and tick off what’s due.</span></button>
  <button class="card" data-go="timetable"><b>Timetable</b><span>Your week of classes and study blocks.</span></button>
  <button class="card" data-go="flashcards"><b>Flashcards</b><span>Make cards and flip through them.</span></button>
+ <button class="card" data-go="planner"><b>Study planner</b><span>Spread chapters over the days before an exam.</span></button>
+ <button class="card" data-go="essay"><b>Essay counter</b><span>Word count, reading time and grammar check.</span></button>
+ <button class="card" data-go="calendar"><b>Calendar</b><span>Tasks, exams and classes in one view.</span></button>
+ <button class="card" data-go="search"><b>Search</b><span>Find notes, tasks and flashcards.</span></button>
+ <button class="card" data-go="share"><b>Share and print</b><span>PDF export, deck codes, printable reports.</span></button>
+ <button class="card" data-go="wellness"><b>Sleep and water</b><span>Log glasses of water and hours slept.</span></button>
  <button class="card" data-go="notes"><b>Notes</b><span>Quick notes that save as you type.</span></button>
  <button class="card" data-go="exams"><b>Exam countdown</b><span>Days left until every deadline.</span></button>
  <button class="card" data-go="habits"><b>Habit tracker</b><span>Daily habits and streaks.</span></button>
@@ -377,6 +397,7 @@ body.viewhome header,body.viewhome main,body.viewhome footer{display:none}
     <form class="row" id="cardForm"><input type="text" id="cq" placeholder="Question" aria-label="Question" required><input type="text" id="ca" placeholder="Answer" aria-label="Answer" required><button class="btn">Add card</button></form>
     <button class="x" id="delCard" type="button">Delete this card</button>
   </div>
+<div class="card" style="margin-top:1rem"><h3>Spaced review</h3><p class="empty" id="srInfo"></p><button class="flash" id="srFlash" hidden></button><div class="row" id="srBtns" hidden style="margin:.8rem 0"><button class="btn alt" id="srMiss" type="button">Missed it</button><button class="btn" id="srGot" type="button">Got it</button></div><button class="btn" id="srStart" type="button">Start review</button></div>
 </section>
 </div>
 
@@ -470,6 +491,26 @@ body.viewhome header,body.viewhome main,body.viewhome footer{display:none}
   <div class="row" style="justify-content:space-between;align-items:center"><b id="gmTitle"></b><span><b id="gmStat"></b> <button class="back" id="gmQuit" type="button">← All games</button></span></div>
   <div id="gmBody"></div></div>
 </section>
+<section class="tool" id="planner"><h2>Study planner</h2><p>List your chapters and the exam date. EduHub spreads them over the days left and keeps the last day for revision.</p><div class="card">
+ <form id="plForm"><div class="row"><input type="text" id="plName" placeholder="Exam name" aria-label="Exam name" required><input type="date" id="plDate" aria-label="Exam date" required></div>
+ <textarea id="plCh" placeholder="One chapter or topic per line" aria-label="Chapters" style="min-height:120px;margin:.6rem 0" required></textarea>
+ <div class="row" style="align-items:center"><label class="chk" style="margin:0"><input type="checkbox" id="plSun"> Take Sundays off</label><button class="btn">Make my plan</button><button class="btn alt" id="plClear" type="button">Clear plan</button></div></form><div id="plOut"></div></div></section>
+<section class="tool" id="essay"><h2>Essay and word counter</h2><p>Type or paste your writing for live counts, reading time and a basic grammar check.</p><div class="card">
+ <textarea id="esTxt" placeholder="Start writing here…" aria-label="Your writing" style="min-height:240px"></textarea>
+ <div class="row" style="align-items:center;margin-top:.6rem"><label class="chk" style="margin:0">Word goal <input type="number" id="esGoal" min="0" style="width:6rem"></label><button class="btn alt" id="esClear" type="button">Clear</button></div>
+ <div id="esGoalBar"></div><div class="esg" id="esStats"></div><p class="empty" id="esTop"></p><h3>Grammar and style check</h3><p class="empty">A basic check for common slips. Always proofread too.</p><ul id="esIssues"></ul></div></section>
+<section class="tool" id="calendar"><h2>Calendar</h2><p>Tasks due, exams, study-plan days and weekly classes in one place.</p><div class="card">
+ <div class="row" style="align-items:center;justify-content:space-between"><button class="btn alt" id="calPrev" type="button" aria-label="Previous month">←</button><b id="calTitle"></b><button class="btn alt" id="calToday" type="button">Today</button><button class="btn alt" id="calNext" type="button" aria-label="Next month">→</button></div>
+ <div class="calg" id="calGrid"></div><div id="calDay"></div></div></section>
+<section class="tool" id="search"><h2>Search</h2><p>Look through your notes, tasks and flashcards at once.</p><div class="card"><input type="text" id="sqIn" placeholder="Search everything" aria-label="Search everything" style="width:100%"><div id="sqOut"></div></div></section>
+<section class="tool" id="share"><h2>Share, export and print</h2><p>Save PDFs, share decks by code and print your timetable or weekly report.</p>
+ <div class="card"><h3>Export as PDF</h3><div class="row"><button class="btn" id="exNotes" type="button">Notes as PDF</button><button class="btn" id="exCards" type="button">Flashcards as PDF</button></div><p class="empty">Your browser’s print window opens. Choose “Save as PDF” as the destination.</p></div>
+ <div class="card" style="margin-top:1rem"><h3>Share a deck or quiz by code</h3><div class="row"><button class="btn" id="shDeck" type="button">Get flashcard deck code</button><select id="shQuiz" aria-label="Custom quiz"></select><button class="btn alt" id="shQ" type="button">Get quiz code</button></div>
+ <textarea id="shOut" placeholder="Codes appear here. Paste a friend’s code here to import it." aria-label="Share code" style="min-height:90px;margin-top:.6rem"></textarea><div class="row"><button class="btn alt" id="shCopy" type="button">Copy</button><button class="btn" id="shImp" type="button">Import code</button></div></div>
+ <div class="card" style="margin-top:1rem"><h3>Print</h3><div class="row"><button class="btn" id="prTT" type="button">Timetable</button><button class="btn" id="prRep" type="button">Weekly study report</button></div></div></section>
+<section class="tool" id="wellness"><h2>Sleep and water</h2><p>Small habits that make studying easier.</p>
+ <div class="card"><h3>Water today</h3><p><b id="wtN" style="font-size:2rem">0</b> of 8 glasses</p><div class="plbar"><i id="wtBar" style="width:0"></i></div><div class="row"><button class="btn" id="wtAdd" type="button">+ 1 glass</button><button class="btn alt" id="wtSub" type="button">− 1</button></div><div class="wbars" id="wtChart"></div></div>
+ <div class="card" style="margin-top:1rem"><h3>Sleep last night</h3><form class="row" id="slForm"><input type="number" id="slH" min="0" max="16" step="0.5" placeholder="Hours slept" aria-label="Hours slept" required><button class="btn">Save</button></form><p class="empty" id="slMsg"></p><div class="wbars" id="slChart"></div></div></section>
 <section class="tool" id="board"><h2>Whiteboard</h2><p>Draw diagrams, solve problems and sketch ideas.</p><div class="card">
  <div class="row" style="align-items:center"><div class="swatches" id="wbCols" role="group" aria-label="Pen colour"><button type="button" class="sw" data-col="#14213d" style="background:#14213d" aria-label="Black" aria-pressed="true"></button><button type="button" class="sw" data-col="#2b50d8" style="background:#2b50d8" aria-label="Blue" aria-pressed="false"></button><button type="button" class="sw" data-col="#d6336c" style="background:#d6336c" aria-label="Pink" aria-pressed="false"></button><button type="button" class="sw" data-col="#2e8b57" style="background:#2e8b57" aria-label="Green" aria-pressed="false"></button><button type="button" class="sw" data-col="#e4502f" style="background:#e4502f" aria-label="Orange" aria-pressed="false"></button></div>
   <label class="chk" style="margin:0">Size <input type="range" id="wbSize" min="1" max="20" value="4" style="max-width:9rem"></label>
@@ -610,11 +651,12 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('sh
 
 /* theme */
 const root=document.documentElement;
-const th=load('theme',null);if(th)root.dataset.theme=th;
+function timeTheme(){const h=new Date().getHours();return h>=19||h<6?'dark':'light'}
+const th=load('theme',null);if(th)root.dataset.theme=th==='time'?timeTheme():th;setInterval(()=>{if(load('theme',null)==='time')root.dataset.theme=timeTheme()},600000);
 root.dataset.style=load('style','modern');
-const THEMES=[['auto','Auto','#f3f6fb','#2b50d8','#ffb703'],['light','Light','#f3f6fb','#2b50d8','#ffb703'],['dark','Dark','#0f1830','#7c9bff','#ffc83d'],['ocean','Ocean','#e8f5f7','#0a8fa8','#ff9f43'],['sunset','Sunset','#fff1e8','#e4502f','#ffbe3d'],['forest','Forest','#eaf4ea','#2e8b57','#e9c46a'],['grape','Grape','#1d1230','#b388ff','#ffd166']];
-function renderThemes(){const cur=root.dataset.theme||'auto';$('#themes').innerHTML=THEMES.map(t=>`<button type="button" class="th" data-t="${t[0]}" aria-pressed="${cur===t[0]}"><span class="dots"><i style="background:${t[2]}"></i><i style="background:${t[3]}"></i><i style="background:${t[4]}"></i></span>${t[1]}</button>`).join('');$$('#styles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===root.dataset.style))}
-function setTheme(t){if(t==='auto'){delete root.dataset.theme;save('theme',null)}else{root.dataset.theme=t;save('theme',t)}renderThemes()}
+const THEMES=[['auto','Auto (device)','#f3f6fb','#2b50d8','#ffb703'],['time','Time of day','#f3f6fb','#0f1830','#ffc83d'],['light','Light','#f3f6fb','#2b50d8','#ffb703'],['dark','Dark','#0f1830','#7c9bff','#ffc83d'],['ocean','Ocean','#e8f5f7','#0a8fa8','#ff9f43'],['sunset','Sunset','#fff1e8','#e4502f','#ffbe3d'],['forest','Forest','#eaf4ea','#2e8b57','#e9c46a'],['grape','Grape','#1d1230','#b388ff','#ffd166']];
+function renderThemes(){const cur=load('theme',null)||'auto';$('#themes').innerHTML=THEMES.map(t=>`<button type="button" class="th" data-t="${t[0]}" aria-pressed="${cur===t[0]}"><span class="dots"><i style="background:${t[2]}"></i><i style="background:${t[3]}"></i><i style="background:${t[4]}"></i></span>${t[1]}</button>`).join('');$$('#styles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===root.dataset.style))}
+function setTheme(t){if(t==='time'){root.dataset.theme=timeTheme();save('theme','time')}else if(t==='auto'){delete root.dataset.theme;save('theme',null)}else{root.dataset.theme=t;save('theme',t)}renderThemes()}
 function setStyle(s){root.dataset.style=s;save('style',s);renderThemes()}
 $('#theme').onclick=()=>{const dk=['dark','grape'].includes(root.dataset.theme)||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);setTheme(dk?'light':'dark')};
 $('#themes').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTheme(b.dataset.t)};
@@ -644,7 +686,7 @@ let mins=25,left=1500,run=null,sessions=load('sessions',0);
 const C=339.3;
 function draw(){const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('#clock').textContent=m+':'+s;$('#fClock').textContent=m+':'+s;$('#fGo').textContent=T(run?'Pause':'Start');$('#arc').style.strokeDashoffset=C*(1-left/(mins*60));document.title=run?`${m}:${s} · EduHub`:'EduHub – your student toolkit';$('#sSess').textContent=sessions}
 function stop(){clearInterval(run);run=null;$('#go').textContent=T('Start')}
-$('#go').onclick=()=>{if(run){stop();draw();return}$('#go').textContent=T('Pause');run=setInterval(()=>{left--;if(left<=0){left=0;const focus=mins===25;stop();if(focus){sessions++;save('sessions',sessions);logSess();toast('Focus session complete. Take a break.')}else toast('Break over. Ready to focus?');left=mins*60}draw()},1000)};
+$('#go').onclick=()=>{if(run){stop();draw();return}$('#go').textContent=T('Pause');run=setInterval(()=>{left--;if(left<=0){left=0;const focus=mins===25;stop();if(focus){sessions++;save('sessions',sessions);logSess();actInc('focus',25);notify('Focus session complete','Take a break.');toast('Focus session complete. Take a break.')}else toast('Break over. Ready to focus?');left=mins*60}draw()},1000)};
 $('#reset').onclick=()=>{stop();left=mins*60;draw()};
 $$('.seg [data-m]').forEach(b=>b.onclick=()=>{$$('.seg [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));mins=+b.dataset.m;stop();left=mins*60;draw()});
 
@@ -658,7 +700,7 @@ function renderTasks(){
   $('#taskBar').style.width=(tasks.length?done/tasks.length*100:0)+'%';$('#sTasks').textContent=done;save('tasks',tasks)}
 $('#taskForm').onsubmit=e=>{e.preventDefault();tasks.push({t:$('#taskIn').value.trim(),p:+$('#taskPri').value,d:false,due:$('#taskDue').value});$('#taskIn').value='';$('#taskDue').value='';renderTasks()};
 $('#taskList').onclick=e=>{const c=e.target.dataset;if(c.del!==undefined){tasks.splice(+c.del,1);renderTasks()}};
-$('#taskList').onchange=e=>{const i=e.target.dataset.i;if(i!==undefined){tasks[+i].d=e.target.checked;renderTasks()}};
+$('#taskList').onchange=e=>{const i=e.target.dataset.i;if(i!==undefined){tasks[+i].d=e.target.checked;actInc('tasks',e.target.checked?1:-1);renderTasks()}};
 $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));filter=b.dataset.f;renderTasks()});
 
 /* timetable */
@@ -1032,7 +1074,7 @@ function qClock(){clearInterval(qtm);const el=$('#qzTime');if(!qr.timed){el.text
 function qAsk(){const q=qr.qs[qr.i];qr.ans=false;$('#qzInfo').textContent=`${qr.label||GN[qlv-1]+' \u00b7 '+CATS[qcat][0]} \u00b7 Question ${qr.i+1} of ${qr.n}`;$('#qzBar').style.width=(qr.i/qr.n*100)+'%';$('#qzQ').textContent=q.q;
   $('#qzOpts').innerHTML=q.o.map((o,k)=>`<button type="button" class="qopt" data-k="${k}"><b>${k+1}</b>${esc(o)}</button>`).join('');$('#qzFb').textContent='';$('#qzFb').style.color='';$('#qzNext').hidden=true;qClock();if(A11Y.auto)$('#qzSpeak').click()}
 function qPick(k){if(!qr||qr.ans)return;qr.ans=true;clearInterval(qtm);const q=qr.qs[qr.i],bs=$$('#qzOpts .qopt'),fb=$('#qzFb');bs[q.c].classList.add('ok');
-  if(k===q.c){qr.score++;qr.fixed.push(q);fb.textContent='Correct!';fb.style.color='var(--ok)'}else{if(bs[k])bs[k].classList.add('bad');qr.wrong.push({q:q.q,a:q.o[q.c],full:q});fb.textContent=(k<0?'Time is up. ':'Not quite. ')+'The answer is '+q.o[q.c]+'.';fb.style.color='var(--bad)'}
+  actInc('q',1);if(k===q.c){actInc('qok',1);qr.score++;qr.fixed.push(q);fb.textContent='Correct!';fb.style.color='var(--ok)'}else{if(bs[k])bs[k].classList.add('bad');qr.wrong.push({q:q.q,a:q.o[q.c],full:q});fb.textContent=(k<0?'Time is up. ':'Not quite. ')+'The answer is '+q.o[q.c]+'.';fb.style.color='var(--bad)'}
   $('#qzNext').textContent=qr.i+1<qr.n?'Next question':'See results';$('#qzNext').hidden=false;$('#qzNext').focus()}
 function qFinish(){clearInterval(qtm);const p=Math.round(qr.score/qr.n*100);qr.p=p;const key=qlv+'-'+qcat,b=qz.best[key];
   if(!qr.daily&&!qr.review&&!qr.custom&&qcat>=0&&(!b||p>b.p||(p===b.p&&qr.n>b.n))){qz.best[key]={p,n:qr.n}}
@@ -1393,8 +1435,159 @@ GM.react=body=>{let n=0,times=[],state='idle',t0=0;
    state='shown';set('var(--brand)',`${ms} ms. Click for the next try.`)}}};
 function gamesStop(){gmStop()}
 
+
+/* study planner */
+const PDAY=864e5,plIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),plFmt=s=>new Date(s+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+let plan=load('plan',null);
+function renderPlan(){const o=$('#plOut');if(!plan){o.innerHTML='<p class="empty">No plan yet. Fill in the form above.</p>';return}
+ const dn=plan.days.filter(d=>d.done).length,td=plIso(new Date());
+ o.innerHTML=`<p><b>${esc(plan.name)}</b> · exam on ${plFmt(plan.date)} · ${dn} of ${plan.days.length} days done</p><div class="plbar"><i style="width:${Math.round(dn/plan.days.length*100)}%"></i></div><ul>`+plan.days.map((d,i)=>`<li><label class="chk"><input type="checkbox" data-pd="${i}" ${d.done?'checked':''}> <b>${plFmt(d.date)}${d.date===td?' (today)':''}</b> · ${d.off?'Rest day':(d.rev?'Revision day. ':'')+(d.items.length?esc(d.items.join(', ')):(d.rev?'Go over everything':'Light day: catch up or revise'))}</label></li>`).join('')+`<li><b>${plFmt(plan.date)}</b> · Exam day. Good luck!</li></ul>`}
+$('#plForm').onsubmit=e=>{e.preventDefault();const ch=$('#plCh').value.split('\n').map(x=>x.trim()).filter(Boolean),ex=new Date($('#plDate').value+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);
+ const left=Math.round((ex-t)/PDAY);if(left<1){toast('Pick an exam date in the future');return}
+ const days=[];for(let i=0;i<left;i++)days.push({date:plIso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i)),items:[],done:false});
+ if(left>=3)days[left-1].rev=true;
+ if($('#plSun').checked)days.forEach(d=>{if(new Date(d.date+'T00:00:00').getDay()===0&&!d.rev)d.off=true});
+ let slots=days.filter(d=>!d.off&&!d.rev);if(!slots.length){days[0].off=false;days[0].rev=false;slots=[days[0]]}
+ ch.forEach((c,i)=>slots[Math.floor(i*slots.length/ch.length)].items.push(c));
+ plan={name:$('#plName').value.trim(),date:$('#plDate').value,days};save('plan',plan);renderPlan();toast('Plan ready')};
+$('#plOut').addEventListener('change',e=>{const i=e.target.dataset.pd;if(i!==undefined){plan.days[i].done=e.target.checked;save('plan',plan);renderPlan()}});
+$('#plClear').onclick=()=>{if(plan&&confirm('Clear this plan?')){plan=null;save('plan',null);renderPlan()}};
+
+/* spaced repetition */
+const SRD=[1,2,4,8,16];let srQ=[],srFlip=false;
+const srDue=()=>deck.filter(c=>!c.due||c.due<=Date.now());
+function srShow(){const f=$('#srFlash');
+ if(!srQ.length){f.hidden=true;$('#srBtns').hidden=true;$('#srStart').hidden=false;$('#srInfo').textContent=deck.length?`${srDue().length} of ${deck.length} cards due. Cards you miss come back soon in the same session, and again tomorrow.`:'Add some cards first.';return}
+ const c=srQ[0];f.hidden=false;f.textContent=srFlip?c.a:c.q;f.classList.toggle('back',srFlip);$('#srBtns').hidden=!srFlip;$('#srStart').hidden=true;$('#srInfo').textContent=`${srQ.length} left in this session · box ${(c.box||0)+1} of 5${srFlip?'':' · tap the card to see the answer'}`}
+$('#srStart').onclick=()=>{srQ=srDue();srFlip=false;if(!srQ.length){toast('Nothing due right now. Come back later!');return}srShow()};
+$('#srFlash').onclick=()=>{srFlip=!srFlip;srShow()};
+function srRate(ok){const c=srQ.shift();if(ok){c.box=Math.min((c.box||0)+1,4);c.due=Date.now()+SRD[c.box]*PDAY}else{c.box=0;c.due=Date.now()+PDAY;srQ.splice(Math.min(3,srQ.length),0,c)}srFlip=false;save('deck',deck);srShow();if(!srQ.length)toast('Review finished')}
+$('#srGot').onclick=()=>srRate(true);$('#srMiss').onclick=()=>srRate(false);
+
+/* essay and word counter */
+const ESS={teh:'the',recieve:'receive',definately:'definitely',seperate:'separate',alot:'a lot',occured:'occurred',untill:'until',wich:'which',becuase:'because',adress:'address',goverment:'government',enviroment:'environment',tommorow:'tomorrow',wierd:'weird',freind:'friend',beleive:'believe',thier:'their',accomodate:'accommodate',noticable:'noticeable',necesary:'necessary',dont:"don't",cant:"can't",wont:"won't",didnt:"didn't",doesnt:"doesn't",isnt:"isn't",wasnt:"wasn't",im:"I'm",ive:"I've"};
+function esCheck(t){const o=[],add=(m,s)=>{if(o.length<40)o.push([m,s])};let m;
+ for(const r=/\b([a-z']+)\s+\1\b/gi;(m=r.exec(t));)add('Repeated word',m[0]);
+ for(const r=/\b[a-z']+\b/gi;(m=r.exec(t));){const k=m[0].toLowerCase();if(ESS[k])add('Spelling or apostrophe',`${m[0]} → ${ESS[k]}`)}
+ for(const r=/(^|[\s(“"])i(?=[\s,.!?;']|$)/g;(m=r.exec(t));)add('Write “I” as a capital letter',t.slice(m.index,m.index+25).trim());
+ for(const r=/\b(should|could|would) of\b/gi;(m=r.exec(t));)add('Use “have”, not “of”',m[0]);
+ if(/ {2,}/.test(t))add('Extra spaces','Two or more spaces in a row');
+ for(const r=/\S\s[,.!?;:]/g;(m=r.exec(t));)add('Space before punctuation',m[0]);
+ for(const r=/[,;][A-Za-z]/g;(m=r.exec(t));)add('Missing space after punctuation',t.slice(Math.max(0,m.index-8),m.index+4));
+ (t.match(/[^.!?\n]+[.!?]*/g)||[]).forEach(s=>{const q=s.trim();if(!q)return;const w=q.split(/\s+/).length;if(/^[a-z]/.test(q))add('Sentence should start with a capital',q.slice(0,40));if(w>35)add(`Very long sentence (${w} words)`,q.slice(0,50)+'…')});
+ const e=t.trim();if(e&&!/[.!?"”’)]$/.test(e))add('Missing end punctuation','…'+e.slice(-30));return o}
+function esUpdate(){const t=$('#esTxt').value,w=t.match(/[\w'’-]+/g)||[],n=w.length,g=+$('#esGoal').value||0,
+ s=(t.match(/[^.!?\n]+[.!?]*/g)||[]).filter(x=>x.trim()).length,p=t.split(/\n\s*\n/).filter(x=>x.trim()).length,
+ tm=min=>{const sec=Math.round(min*60);return sec>=60?`${Math.floor(sec/60)} min ${sec%60} s`:`${sec} s`};
+ save('essay',{t,g});
+ $('#esStats').innerHTML=[['Words',n],['Characters',t.length],['No spaces',t.replace(/\s/g,'').length],['Sentences',s],['Paragraphs',p],['Reading time',tm(n/200)],['Speaking time',tm(n/130)],['Words per sentence',s?(n/s).toFixed(1):0]].map(a=>`<div><b>${a[1]}</b>${a[0]}</div>`).join('');
+ $('#esGoalBar').innerHTML=g?`<div class="plbar"><i style="width:${Math.min(100,n/g*100)}%"></i></div><p class="empty">${n} of ${g} words${n>=g?'. Goal reached!':''}</p>`:'';
+ const f={};w.map(x=>x.toLowerCase()).filter(x=>x.length>=5).forEach(x=>f[x]=(f[x]||0)+1);
+ const top=Object.entries(f).filter(a=>a[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $('#esTop').textContent=top.length?'Most repeated words: '+top.map(a=>`${a[0]} (${a[1]})`).join(', '):'';
+ const is=esCheck(t);$('#esIssues').innerHTML=is.length?is.map(a=>`<li><b>${a[0]}:</b> ${esc(a[1])}</li>`).join(''):`<li class="empty">${t.trim()?'No issues found. Nice work!':'Start writing to see suggestions.'}</li>`}
+{const d=load('essay',{t:'',g:0});$('#esTxt').value=d.t||'';$('#esGoal').value=d.g||''}
+$('#esTxt').oninput=esUpdate;$('#esGoal').oninput=esUpdate;$('#esClear').onclick=()=>{$('#esTxt').value='';esUpdate()};
+renderPlan();srShow();esUpdate();
+
+
+
+/* sleep and water, install */
+let well=load('well',{}),instEv=null;
+const wk=()=>well[dstr(new Date())]||(well[dstr(new Date())]={});
+function wellBars(el,key,goal,unit){let h='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=(well[dstr(d)]||{})[key]||0;h+=`<div title="${v} ${unit}"><span>${v||''}</span><i style="height:${Math.min(100,v/goal*80)}%"></i>${d.toLocaleDateString(undefined,{weekday:'narrow'})}</div>`}$(el).innerHTML=h}
+function renderWell(){const t=well[dstr(new Date())]||{},w=t.w||0;$('#wtN').textContent=w;$('#wtBar').style.width=Math.min(100,w/8*100)+'%';wellBars('#wtChart','w',8,'glasses');wellBars('#slChart','s',8,'hours');
+ const ss=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const s=(well[dstr(d)]||{}).s;if(s)ss.push(s)}
+ $('#slMsg').textContent=t.s?`Saved: ${t.s} h today.`+(ss.length>1?` 7-day average ${(ss.reduce((a,c)=>a+c,0)/ss.length).toFixed(1)} h.`:''):'Enter how long you slept. Most students do best with 8 hours or more.';save('well',well)}
+$('#wtAdd').onclick=()=>{wk().w=(wk().w||0)+1;renderWell()};$('#wtSub').onclick=()=>{wk().w=Math.max(0,(wk().w||0)-1);renderWell()};
+$('#slForm').onsubmit=e=>{e.preventDefault();wk().s=Math.min(16,Math.max(0,+$('#slH').value));renderWell();toast('Sleep saved')};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;wgRender()});
+addEventListener('appinstalled',()=>{instEv=null;toast('EduHub installed');wgRender()});
+renderWell();
+
+/* activity, XP, levels, badges */
+let act=load('act',{days:{},tot:{tasks:0,q:0,qok:0,focus:0}});
+function actInc(k,n){const d=dstr(new Date()),a=act.days[d]||(act.days[d]={tasks:0,q:0,qok:0,focus:0});a[k]=Math.max(0,(a[k]||0)+n);act.tot[k]=Math.max(0,(act.tot[k]||0)+n);save('act',act);wgRender()}
+const GOAL={tasks:3,focus:50,q:10},xpOf=()=>act.tot.tasks*10+act.tot.qok*5+act.tot.focus,lvOf=x=>Math.floor(Math.sqrt(x/50))+1,DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function streakDays(){let n=0;const d=new Date(),on=x=>{const a=act.days[dstr(x)];return a&&(a.tasks>0||a.q>0||a.focus>0)};if(!on(d))d.setDate(d.getDate()-1);while(on(d)){n++;d.setDate(d.getDate()-1)}return n}
+const BADGES=[['🔥','3-day streak',()=>streakDays()>=3],['🔥','7-day streak',()=>streakDays()>=7],['🏆','30-day streak',()=>streakDays()>=30],['🧠','100 questions solved',()=>act.tot.q>=100],['💯','500 questions solved',()=>act.tot.q>=500],['✅','10 tasks done',()=>act.tot.tasks>=10],['📚','50 tasks done',()=>act.tot.tasks>=50],['⏱️','5 hours focused',()=>act.tot.focus>=300],['🎯','Perfect quiz score',()=>Object.values(qz.best).some(b=>(typeof b==='object'?b.p:b)>=100)],['🃏','20 flashcards made',()=>deck.length>=20],['📝','10 notes written',()=>notes.length>=10],['⭐','Level 5',()=>lvOf(xpOf())>=5]];
+const QUOTES=['Small steps every day beat big bursts once a month.','You don’t have to be perfect. You just have to begin.','Mistakes are proof that you are trying.','A focused 25 minutes is worth more than a distracted hour.','Today’s effort is tomorrow’s confidence.','Hard things get easier the more you practise them.','Rest is part of studying. Take your breaks.','Ask questions. Curiosity is a superpower.','Progress, not perfection.','Teach what you learn and you will remember it.'];
+const WOTD=[['Diligent','Showing steady, careful effort'],['Resilient','Able to recover quickly from difficulty'],['Meticulous','Very careful about every detail'],['Curious','Eager to learn or know more'],['Eloquent','Fluent and persuasive in speaking or writing'],['Pragmatic','Dealing with things in a sensible, practical way'],['Tenacious','Holding firmly to a goal'],['Lucid','Clear and easy to understand'],['Ambitious','Having a strong wish to succeed'],['Concise','Giving a lot of information in few words']];
+function ringSvg(v){return '<svg viewBox="0 0 120 120" width="140" height="140" role="img" aria-label="Daily goal rings"><g transform="rotate(-90 60 60)" fill="none" stroke-width="9" stroke-linecap="round">'+[[52,'#2b50d8',v[0]],[40,'#12805c',v[1]],[28,'#d6336c',v[2]]].map(a=>{const c=2*Math.PI*a[0];return `<circle cx="60" cy="60" r="${a[0]}" stroke="var(--line)"/><circle cx="60" cy="60" r="${a[0]}" stroke="${a[1]}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,a[2]))}"/>`}).join('')+'</g></svg>'}
+const notifState=()=>!('Notification' in window)?'not supported here':Notification.permission==='granted'?'on':'off';
+const WG={
+ring:['Today’s goals',()=>{const a=act.days[dstr(new Date())]||{},t=a.tasks||0,f=a.focus||0,q=a.q||0;return `<div class="ringw">${ringSvg([t/GOAL.tasks,f/GOAL.focus,q/GOAL.q])}<div><p><b style="color:#2b50d8">●</b> Tasks ${t} of ${GOAL.tasks}</p><p><b style="color:#12805c">●</b> Focus ${f} of ${GOAL.focus} min</p><p><b style="color:#d6336c">●</b> Quiz ${q} of ${GOAL.q} questions</p></div></div>`+(t>=GOAL.tasks&&f>=GOAL.focus&&q>=GOAL.q?'<p><b>All goals reached today!</b></p>':'')}],
+quote:['Quote and word of the day',()=>{const n=Math.floor(Date.now()/864e5),w=WOTD[n%WOTD.length];return `<p style="font-size:1.1rem">“${QUOTES[n%QUOTES.length]}”</p><p><b>Word of the day: ${w[0]}</b><br><span class="empty">${w[1]}</span></p>`}],
+badges:['Level and badges',()=>{const x=xpOf(),L=lvOf(x),lo=50*(L-1)**2,hi=50*L*L;return `<p><b>Level ${L}</b> · ${x} XP · ${streakDays()}-day streak</p><div class="plbar"><i style="width:${Math.round((x-lo)/(hi-lo)*100)}%"></i></div><p class="empty">${hi-x} XP to level ${L+1}. Tasks 10 XP, correct answers 5 XP, focus minutes 1 XP each.</p><div class="bdg">`+BADGES.map(b=>`<div class="${b[2]()?'':'off'}"><i>${b[0]}</i>${b[1]}</div>`).join('')+'</div>'}],
+well:['Sleep and water',()=>{const t=well[dstr(new Date())]||{};return `<p>💧 ${t.w||0} of 8 glasses</p><p>🌙 ${t.s?t.s+' h of sleep':'Sleep not logged yet'}</p><button class="btn alt" data-wg="water" type="button">+ 1 glass</button> <button class="btn alt" data-go="wellness" type="button">Open</button>`}],
+app:['Install EduHub',()=>matchMedia('(display-mode: standalone)').matches?'<p>You’re using the installed app.</p>':instEv?'<p class="empty">Works offline and opens like a normal app.</p><button class="btn" data-wg="install" type="button">Install app</button>':'<p class="empty">iPhone or iPad: tap Share, then “Add to Home Screen”. Android or desktop Chrome: open the browser menu and choose “Install app”. This works when EduHub is opened from its own https address.</p>'],
+remind:['Coming up',()=>{const td=dstr(new Date()),up=[...tasks.filter(x=>!x.d&&x.due).map(x=>[x.due,'📝 '+x.t]),...exams.filter(x=>x.d>=td).map(x=>[x.d,'🎓 '+x.n])].sort((a,b)=>a[0].localeCompare(b[0])).slice(0,5);return (up.length?'<ul>'+up.map(u=>`<li>${plFmt(u[0])} · ${esc(u[1])}</li>`).join('')+'</ul>':'<p class="empty">Nothing due soon.</p>')+`<button class="btn alt" data-wg="notif" type="button">Notifications: ${notifState()}</button>`}]};
+let wg=Object.assign({order:['ring','quote','badges','remind','well','app'],hide:[]},load('wg',{})),wgEdit=false;Object.keys(WG).forEach(k=>{if(!wg.order.includes(k))wg.order.push(k)});
+function wgRender(){const b=$('#wgBox');if(!b)return;const vis=wg.order.filter(k=>WG[k]&&!wg.hide.includes(k));
+ b.innerHTML=`<div class="row" style="justify-content:flex-end"><button class="btn alt" data-wg="edit" type="button">${wgEdit?'Done':'Customize'}</button></div><div class="wgs">`+vis.map(k=>`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>${WG[k][0]}</h3>${wgEdit?`<span><button class="x" data-wg="up" data-k="${k}" aria-label="Move up">↑</button><button class="x" data-wg="down" data-k="${k}" aria-label="Move down">↓</button><button class="x" data-wg="hide" data-k="${k}" aria-label="Hide">✕</button></span>`:''}</div>${WG[k][1]()}</div>`).join('')+'</div>'+(wgEdit&&wg.hide.length?`<p class="empty">Hidden: ${wg.hide.map(k=>`<button class="btn alt" data-wg="show" data-k="${k}" type="button">${WG[k][0]}</button>`).join(' ')}</p>`:'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wg]');if(!b)return;const a=b.dataset.wg,k=b.dataset.k;
+ if(a==='notif'){askNotif();return}
+ if(a==='install'){if(instEv){instEv.prompt();instEv=null}return}
+ if(a==='water'){wk().w=(wk().w||0)+1;renderWell();wgRender();return}
+ if(a==='edit')wgEdit=!wgEdit;else if(a==='hide')wg.hide.push(k);else if(a==='show')wg.hide=wg.hide.filter(x=>x!==k);
+ else{const vis=wg.order.filter(x=>!wg.hide.includes(x)),n=vis[vis.indexOf(k)+(a==='up'?-1:1)];if(!n)return;const i=wg.order.indexOf(k),j=wg.order.indexOf(n);[wg.order[i],wg.order[j]]=[wg.order[j],wg.order[i]]}
+ save('wg',wg);wgRender()});
+
+/* reminders */
+function notify(t,b){toast(t+'. '+b);try{if('Notification' in window&&Notification.permission==='granted')new Notification(t,{body:b})}catch(e){}}
+function askNotif(){if(!('Notification' in window)){toast('This browser doesn’t support notifications');return}Notification.requestPermission().then(p=>{toast(p==='granted'?'Notifications on':'Notifications blocked');wgRender()})}
+let remSeen=load('remSeen',{});
+function remCheck(){const n=new Date(),td=dstr(n);if(remSeen.d!==td)remSeen={d:td,k:[]};
+ const fire=(k,t,b)=>{if(!remSeen.k.includes(k)){remSeen.k.push(k);save('remSeen',remSeen);notify(t,b)}};
+ tasks.forEach((x,i)=>{if(!x.d&&x.due&&x.due<=td)fire('t'+i+x.t,x.due<td?'Task overdue':'Task due today',x.t)});
+ exams.forEach(x=>{if(Math.round((new Date(x.d+'T00:00')-new Date(td+'T00:00'))/864e5)===1)fire('e'+x.d+x.n,'Exam tomorrow',x.n)});
+ slots.forEach(s=>{if(s.d===DN[n.getDay()]){const[h,m]=s.t.split(':').map(Number),df=h*60+m-(n.getHours()*60+n.getMinutes());if(df>=0&&df<=10)fire('s'+s.d+s.t,'Starting soon',`${s.n} at ${s.t}`)}})}
+setInterval(remCheck,60000);setTimeout(remCheck,2500);
+
+/* calendar */
+let calM=new Date(),calSel=dstr(new Date());calM.setDate(1);
+function calEv(k){const d=new Date(k+'T00:00'),pd=plan&&plan.days.find(x=>x.date===k);return{t:tasks.filter(x=>!x.d&&x.due===k),e:exams.filter(x=>x.d===k),s:slots.filter(x=>x.d===DN[d.getDay()]).sort((a,b)=>a.t.localeCompare(b.t)),p:pd&&!pd.off?pd.items:[]}}
+function calRender(){const y=calM.getFullYear(),m=calM.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),td=dstr(new Date());
+ $('#calTitle').textContent=calM.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ let h=DN.map(d=>`<b class="calh">${d}</b>`).join('')+'<span></span>'.repeat(f);
+ for(let i=1;i<=dim;i++){const k=dstr(new Date(y,m,i)),v=calEv(k);h+=`<button type="button" class="cald${k===td?' today':''}${k===calSel?' sel':''}" data-cd="${k}" aria-label="${plFmt(k)}">${i}<small>${v.e.length?'🎓 ':''}${v.t.length?'📝'+v.t.length+' ':''}${v.p.length?'📖 ':''}${v.s.length?'⏰'+v.s.length:''}</small></button>`}
+ $('#calGrid').innerHTML=h;const v=calEv(calSel);
+ $('#calDay').innerHTML=`<h3>${new Date(calSel+'T00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</h3>`+(v.e.length+v.t.length+v.s.length+v.p.length?'<ul>'+v.e.map(x=>`<li>🎓 Exam: ${esc(x.n)}</li>`).join('')+v.t.map(x=>`<li>📝 Due: ${esc(x.t)}</li>`).join('')+v.p.map(x=>`<li>📖 Study: ${esc(x)}</li>`).join('')+v.s.map(x=>`<li>⏰ ${x.t} ${esc(x.n)}</li>`).join('')+'</ul>':'<p class="empty">Nothing planned.</p>')}
+$('#calGrid').onclick=e=>{const b=e.target.closest('[data-cd]');if(b){calSel=b.dataset.cd;calRender()}};
+$('#calPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);calRender()};$('#calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);calRender()};
+$('#calToday').onclick=()=>{calM=new Date();calM.setDate(1);calSel=dstr(new Date());calRender()};
+
+/* global search */
+function srchRun(){const q=$('#sqIn').value.trim().toLowerCase(),o=$('#sqOut');if(!q){o.innerHTML='<p class="empty">Type to search your notes, tasks and flashcards.</p>';return}
+ const hit=s=>String(s||'').toLowerCase().includes(q),R=[];
+ notes.forEach(n=>{const tx=htmlText(n.html||'');if(hit(n.title)||hit(tx)||(n.tags||[]).some(hit))R.push(['Note',n.title||'Untitled',tx.slice(0,90),'notes'])});
+ tasks.forEach(t=>{if(hit(t.t))R.push(['Task',t.t,t.d?'Done':'To do'+(t.due?' · due '+t.due:''),'tasks'])});
+ deck.forEach(c=>{if(hit(c.q)||hit(c.a))R.push(['Flashcard',c.q,c.a,'flashcards'])});
+ o.innerHTML=R.length?`<p class="empty">${R.length} result${R.length>1?'s':''}</p><ul>`+R.slice(0,60).map(r=>`<li class="task"><span><b>${r[0]}:</b> ${esc(r[1])}<br><small style="color:var(--muted)">${esc(r[2])}</small></span><button class="btn alt" data-go="${r[3]}" type="button">Open</button></li>`).join('')+'</ul>':'<p class="empty">No matches.</p>'}
+$('#sqIn').oninput=srchRun;srchRun();
+
+/* share, export, print */
+function printDoc(title,body){let a=$('#printArea');if(!a){a=document.createElement('div');a.id='printArea';document.body.appendChild(a)}a.innerHTML=`<h1>${esc(title)}</h1>`+body;document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(e){toast('Printing isn’t available here')}document.body.classList.remove('printing')},150)}
+$('#exNotes').onclick=()=>notes.length?printDoc('My notes',notes.map(n=>`<h2>${esc(n.title||'Untitled')}</h2><p><small>${esc(n.folder||'')}${(n.tags||[]).length?' · '+esc(n.tags.join(', ')):''}</small></p>${cleanHtml(n.html||'')}`).join('')):toast('No notes to export');
+$('#exCards').onclick=()=>deck.length?printDoc('My flashcards','<table><tr><th>#</th><th>Question</th><th>Answer</th></tr>'+deck.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.q)}</td><td>${esc(c.a)}</td></tr>`).join('')+'</table>'):toast('No flashcards to export');
+$('#prTT').onclick=()=>printDoc('Weekly timetable','<table><tr><th>Day</th><th>Time</th><th>Activity</th></tr>'+['Mon','Tue','Wed','Thu','Fri'].flatMap(d=>slots.filter(s=>s.d===d).sort((a,b)=>a.t.localeCompare(b.t)).map(s=>`<tr><td>${d}</td><td>${s.t}</td><td>${esc(s.n)}</td></tr>`)).join('')+'</table>');
+$('#prRep').onclick=()=>{let rows='',tf=0,tt=0,tq=0,tk=0,ms=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dstr(d),a=act.days[k]||{},md=moods.find(x=>x.d===k);tf+=a.focus||0;tt+=a.tasks||0;tq+=a.q||0;tk+=a.qok||0;if(md)ms.push(md.m);
+  rows+=`<tr><td>${plFmt(k)}</td><td>${a.focus||0}</td><td>${sessionLog[k]||0}</td><td>${a.tasks||0}</td><td>${a.q||0}${a.q?` (${Math.round((a.qok||0)/a.q*100)}% correct)`:''}</td><td>${md?MOODS[md.m]:'–'}</td></tr>`}
+ printDoc('Weekly study report',`<p>Level ${lvOf(xpOf())} · ${xpOf()} XP · ${streakDays()}-day streak</p><table><tr><th>Day</th><th>Focus (min)</th><th>Focus sessions</th><th>Tasks done</th><th>Quiz questions</th><th>Mood</th></tr>${rows}<tr><th>Total</th><th>${tf}</th><th></th><th>${tt}</th><th>${tq}${tq?` (${Math.round(tk/tq*100)}% correct)`:''}</th><th>${ms.length?'avg '+(ms.reduce((a,c)=>a+c,0)/ms.length).toFixed(1)+' of 5':'–'}</th></tr></table>`)};
+const shEnc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),shDec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+function shRender(){$('#shQuiz').innerHTML=qz.custom.length?qz.custom.map((c,i)=>`<option value="${i}">${esc(c.title)}</option>`).join(''):'<option value="">No custom quizzes yet</option>'}
+$('#shDeck').onclick=()=>{$('#shOut').value=deck.length?'EHD:'+shEnc(deck.map(c=>({q:c.q,a:c.a}))):'';if(!deck.length)toast('Your deck is empty')};
+$('#shQ').onclick=()=>{const c=qz.custom[+$('#shQuiz').value];if(c)$('#shOut').value=shEnc(c);else toast('Make a custom quiz in the Quiz zone first')};
+$('#shCopy').onclick=()=>{const o=$('#shOut');o.select();try{navigator.clipboard.writeText(o.value).then(()=>toast('Copied'),()=>document.execCommand('copy'))}catch(e){document.execCommand('copy')}};
+$('#shImp').onclick=()=>{const v=$('#shOut').value.trim();try{
+ if(v.startsWith('EHD:')){const c=shDec(v.slice(4));if(!Array.isArray(c)||!c.length||!c.every(x=>typeof x.q==='string'&&typeof x.a==='string'))throw 0;c.forEach(x=>deck.push({q:x.q.slice(0,300),a:x.a.slice(0,300)}));renderCard();toast(`Added ${c.length} cards`)}
+ else{const c=shDec(v);if(!c.title||!Array.isArray(c.qs)||!c.qs.length||!c.qs.every(x=>typeof x.q==='string'&&Array.isArray(x.o)&&x.o.length>1&&x.o.every(s=>typeof s==='string')&&Number.isInteger(x.c)&&x.o[x.c]!==undefined))throw 0;qz.custom.push({title:String(c.title).slice(0,60),qs:c.qs});qsave();renderCustom();shRender();toast('Quiz added')}
+ $('#shOut').value=''}catch(e){toast('That code didn’t work')}};
+shRender();wgRender();
+
 /* page router: each feature has its own page */
-const PAGES={home:['.hero','#launch','#insights'],tasks:['#tasks'],timetable:['#schedule'],flashcards:['#cards'],notes:['#notes'],exams:['#exams'],habits:['#habits'],tools:['#calc','#music','#convert'],reading:['#reading'],mood:['#mood'],quiz:['#quiz'],games:['#games'],board:['#board'],ai:['#ai'],reference:['#ref'],feedback:['#contact']};
+const PAGES={home:['.hero','#widgets','#launch','#insights'],tasks:['#tasks'],timetable:['#schedule'],flashcards:['#cards'],notes:['#notes'],exams:['#exams'],habits:['#habits'],tools:['#calc','#music','#convert'],reading:['#reading'],mood:['#mood'],quiz:['#quiz'],games:['#games'],board:['#board'],planner:['#planner'],essay:['#essay'],calendar:['#calendar'],search:['#search'],share:['#share'],wellness:['#wellness'],ai:['#ai'],reference:['#ref'],feedback:['#contact']};
 function go(name){clearInterval(qtm);gmStop();if(name==='games')gmMenu();if(rec)rec.stop();try{speechSynthesis.cancel()}catch(e){}
   if(name==='profile'){openProfile();return}
   if(!PAGES[name])name='home';
@@ -1405,7 +1598,7 @@ function go(name){clearInterval(qtm);gmStop();if(name==='games')gmMenu();if(rec)
   main.classList.toggle('single',name!=='home'&&show.length<2);
   $$('nav[aria-label="Sections"] a').forEach(a=>a.removeAttribute('aria-current'));
   const cur=document.querySelector('nav [data-go="'+name+'"]');if(cur)cur.setAttribute('aria-current','page');
-  document.body.dataset.page=name;window.scrollTo(0,0)}
+  document.body.dataset.page=name;if(name==='home')wgRender();if(name==='calendar')calRender();if(name==='share')shRender();if(name==='wellness')renderWell();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
 
 renderExams();renderHabits();

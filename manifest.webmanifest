@@ -1,0 +1,24 @@
+{
+ "name": "EduHub",
+ "short_name": "EduHub",
+ "description": "Study timer, tasks, flashcards, quizzes and more.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#010217",
+ "theme_color": "#2b50d8",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
